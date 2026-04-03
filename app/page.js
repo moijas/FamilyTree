@@ -27,7 +27,7 @@ export default function LoginPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
           </div>
-          <h1 className="text-4xl font-bold text-white mb-2 animate-fade-in">Family Tree</h1>
+          <h1 className="text-4xl font-bold text-white mb-2 animate-fade-in">Family Tree by Ijazz</h1>
           <p className="text-white/80 animate-fade-in-delay">Connect with your family history</p>
         </div>
 
