@@ -20,7 +20,7 @@ export function LoginForm({ onForgotPassword }) {
     setError('')
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
     if (!formData.email || !formData.password) {
@@ -28,11 +28,25 @@ export function LoginForm({ onForgotPassword }) {
       return
     }
 
-    // TODO: replace this with real authentication logic.
-    console.log('Login form submitted:', formData)
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
 
-    // On successful login, navigate to dashboard
-    router.push('/dashboard')
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        setError(result.error || 'Login failed. Please try again.')
+        return
+      }
+
+      router.push('/dashboard')
+    } catch (error) {
+      console.error('Login error:', error)
+      setError('Unable to connect to the server. Please try again.')
+    }
   }
 
   const togglePasswordVisibility = () => {

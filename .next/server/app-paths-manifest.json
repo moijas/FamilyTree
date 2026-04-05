@@ -1,5 +1,6 @@
 {
   "/page": "app/page.js",
-  "/dashboard/page": "app/dashboard/page.js",
-  "/api/family-members/route": "app/api/family-members/route.js"
+  "/api/auth/login/route": "app/api/auth/login/route.js",
+  "/api/family-members/route": "app/api/family-members/route.js",
+  "/dashboard/page": "app/dashboard/page.js"
 }
